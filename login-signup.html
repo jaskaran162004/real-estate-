@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Account Portal - KolkataCommercials</title>
+  <link rel="stylesheet" href="styles.css">
+  <!-- FontAwesome for Premium Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    body {
+      background: radial-gradient(circle at 10% 20%, rgba(91, 33, 182, 0.05) 0%, rgba(139, 92, 246, 0.02) 90%), var(--bg-light);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .auth-nav {
+      height: 70px;
+      background-color: var(--white);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .auth-nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+    }
+
+    .back-home-btn {
+      color: var(--primary);
+      font-weight: 600;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: var(--transition);
+    }
+
+    .back-home-btn:hover {
+      transform: translateX(-4px);
+      color: var(--primary-hover);
+    }
+
+    .auth-main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 1.5rem;
+    }
+
+    .auth-card {
+      background-color: var(--white);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-xl);
+      border: 1px solid rgba(139, 92, 246, 0.15);
+      width: 100%;
+      max-width: 950px;
+      min-height: 550px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      overflow: hidden;
+      animation: cardPop 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    @keyframes cardPop {
+      from {
+        opacity: 0;
+        transform: scale(0.95) translateY(15px);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .auth-card {
+        grid-template-columns: 1fr;
+      }
+      .auth-banner {
+        display: none;
+      }
+    }
+
+    /* Left Banner Graphic */
+    .auth-banner {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+      color: var(--white);
+      padding: 3.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .auth-banner::after {
+      content: '';
+      position: absolute;
+      bottom: -10%;
+      right: -10%;
+      width: 300px;
+      height: 300px;
+      border-radius: var(--radius-full);
+      background-color: rgba(255, 255, 255, 0.05);
+      filter: blur(20px);
+    }
+
+    .banner-logo {
+      font-size: 1.5rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .banner-logo span {
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    .banner-text h2 {
+      font-size: 2.25rem;
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: 1.25rem;
+    }
+
+    .banner-text p {
+      opacity: 0.9;
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+
+    .banner-footer {
+      font-size: 0.8rem;
+      opacity: 0.7;
+    }
+
+    /* Right Form Control Column */
+    .auth-form-side {
+      padding: 3.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .auth-tabs {
+      display: flex;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 2rem;
+      gap: 1.5rem;
+    }
+
+    .auth-tab {
+      background: none;
+      border: none;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text-light);
+      padding: 0.5rem 0 0.75rem 0;
+      cursor: pointer;
+      position: relative;
+      transition: var(--transition);
+    }
+
+    .auth-tab.active {
+      color: var(--primary);
+    }
+
+    .auth-tab.active::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background-color: var(--primary);
+      border-radius: var(--radius-full);
+    }
+
+    .auth-tab:hover {
+      color: var(--primary-hover);
+    }
+
+    .auth-form {
+      display: none;
+      flex-direction: column;
+      gap: 1.25rem;
+      animation: formFade 0.4s ease both;
+    }
+
+    .auth-form.active {
+      display: flex;
+    }
+
+    @keyframes formFade {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .form-header h3 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+
+    .form-header p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+    }
+
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      position: relative;
+    }
+
+    .input-group label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-dark);
+    }
+
+    .input-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .input-wrapper i {
+      position: absolute;
+      left: 1rem;
+      color: var(--text-light);
+      font-size: 1rem;
+    }
+
+    .input-wrapper input {
+      width: 100%;
+      padding: 0.8rem 1rem 0.8rem 2.5rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      font-size: 0.95rem;
+      background-color: var(--bg-light);
+      transition: var(--transition);
+    }
+
+    .input-wrapper input:focus {
+      border-color: var(--primary);
+      background-color: var(--white);
+      box-shadow: 0 0 0 3px rgba(91, 33, 182, 0.15);
+    }
+
+    .checkbox-group {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 0.25rem;
+    }
+
+    .checkbox-group input {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .checkbox-group a {
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .checkbox-group a:hover {
+      text-decoration: underline;
+    }
+
+    .forgot-link {
+      font-size: 0.85rem;
+      color: var(--primary);
+      align-self: flex-end;
+      font-weight: 600;
+    }
+
+    .forgot-link:hover {
+      text-decoration: underline;
+    }
+
+    .auth-btn {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+      color: var(--white);
+      border: none;
+      padding: 0.85rem;
+      border-radius: var(--radius-md);
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      box-shadow: 0 4px 12px rgba(91, 33, 182, 0.2);
+    }
+
+    .auth-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(91, 33, 182, 0.35);
+      filter: brightness(1.05);
+    }
+
+    .auth-btn:disabled {
+      background: var(--text-light);
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+
+    .error-msg {
+      background-color: #FEF2F2;
+      color: var(--danger);
+      border: 1px solid #FCA5A5;
+      padding: 0.75rem 1rem;
+      border-radius: var(--radius-md);
+      font-size: 0.85rem;
+      font-weight: 500;
+      display: none;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .social-divider {
+      display: flex;
+      align-items: center;
+      text-align: center;
+      margin: 1.5rem 0;
+      font-size: 0.8rem;
+      color: var(--text-light);
+    }
+
+    .social-divider::before, .social-divider::after {
+      content: '';
+      flex: 1;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .social-divider:not(:empty)::before {
+      margin-right: .75em;
+    }
+
+    .social-divider:not(:empty)::after {
+      margin-left: .75em;
+    }
+
+    .social-buttons {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .social-btn-card {
+      background-color: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 0.65rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .social-btn-card:hover {
+      background-color: var(--bg-light);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Sticky Header Navigation -->
+  <header class="auth-nav">
+    <div class="container auth-nav-container">
+      <div class="logo-section">
+        <a class="logo" href="index.html">
+          <i class="fa-solid fa-building-shield"></i> Kolkata<span>Commercials</span>
+        </a>
+      </div>
+      <a href="index.html" class="back-home-btn">
+        <i class="fa-solid fa-arrow-left-long"></i> Back to Listings
+      </a>
+    </div>
+  </header>
+
+  <main class="auth-main">
+    <div class="auth-card">
+      
+      <!-- Banner Left Side -->
+      <section class="auth-banner">
+        <div class="banner-logo">
+          <i class="fa-solid fa-building-shield"></i> Kolkata<span>Commercials</span>
+        </div>
+        <div class="banner-text">
+          <h2>Your Portal to Premium Space</h2>
+          <p>Find verified office spaces, industrial sheds, and warehousing terminals in Kolkata's major business corridors.</p>
+        </div>
+        <div class="banner-footer">
+          &copy; 2026 KolkataCommercials Real Estate Ltd. All rights reserved.
+        </div>
+      </section>
+
+      <!-- Form Control Right Side -->
+      <section class="auth-form-side">
+        <div class="auth-tabs">
+          <button class="auth-tab active" id="tabShowLogin" onclick="switchTab('login')">Log In</button>
+          <button class="auth-tab" id="tabShowSignup" onclick="switchTab('signup')">Register</button>
+        </div>
+
+        <!-- Login Form -->
+        <form class="auth-form active" id="loginForm">
+          <div class="form-header">
+            <h3>Welcome Back</h3>
+            <p>Enter your credentials to access your listed properties and favorites.</p>
+          </div>
+          
+          <div class="error-msg" id="loginError">
+            <i class="fa-solid fa-circle-exclamation"></i>
+            <span class="error-text">Incorrect email or password.</span>
+          </div>
+
+          <div class="input-group">
+            <label for="loginEmail">Email Address</label>
+            <div class="input-wrapper">
+              <i class="fa-solid fa-envelope"></i>
+              <input type="email" id="loginEmail" placeholder="e.g. name@company.com" required>
+            </div>
+          </div>
+
+          <div class="input-group">
+            <label for="loginPassword">Password</label>
+            <div class="input-wrapper">
+              <i class="fa-solid fa-lock"></i>
+              <input type="password" id="loginPassword" placeholder="••••••••" required>
+            </div>
+          </div>
+
+          <a href="#" class="forgot-link">Forgot Password?</a>
+
+          <button type="submit" class="auth-btn" id="loginSubmitBtn">
+            <i class="fa-solid fa-right-to-bracket"></i> Sign In
+          </button>
+
+          <div class="social-divider">Or continue with</div>
+
+          <div class="social-buttons">
+            <div class="social-btn-card" onclick="socialLogin('Google')">
+              <i class="fa-brands fa-google" style="color: #EA4335;"></i> Google
+            </div>
+            <div class="social-btn-card" onclick="socialLogin('Apple')">
+              <i class="fa-brands fa-apple" style="color: #000000;"></i> Apple
+            </div>
+          </div>
+        </form>
+
+        <!-- Sign Up Form -->
+        <form class="auth-form" id="signupForm">
+          <div class="form-header">
+            <h3>Create Account</h3>
+            <p>Register to list your commercial property and contact owners directly.</p>
+          </div>
+
+          <div class="error-msg" id="signupError">
+            <i class="fa-solid fa-circle-exclamation"></i>
+            <span class="error-text">Registration failed. Please check inputs.</span>
+          </div>
+
+          <div class="input-group">
+            <label for="signupName">Full Name</label>
+            <div class="input-wrapper">
+              <i class="fa-solid fa-user"></i>
+              <input type="text" id="signupName" placeholder="e.g. Amit Chatterjee" required>
+            </div>
+          </div>
+
+          <div class="input-group">
+            <label for="signupEmail">Email Address</label>
+            <div class="input-wrapper">
+              <i class="fa-solid fa-envelope"></i>
+              <input type="email" id="signupEmail" placeholder="e.g. amit@company.com" required>
+            </div>
+          </div>
+
+          <div class="input-group">
+            <label for="signupPassword">Password</label>
+            <div class="input-wrapper">
+              <i class="fa-solid fa-lock"></i>
+              <input type="password" id="signupPassword" placeholder="Minimum 6 characters" minlength="6" required>
+            </div>
+          </div>
+
+          <div class="checkbox-group">
+            <input type="checkbox" id="termsCheck" required>
+            <label for="termsCheck">I agree to the <a href="#">Terms & Conditions</a> and <a href="#">Privacy Policy</a></label>
+          </div>
+
+          <button type="submit" class="auth-btn" id="signupSubmitBtn">
+            <i class="fa-solid fa-user-plus"></i> Create Account
+          </button>
+        </form>
+
+        <!-- OTP Verification Form (Dynamically Shown after Signup) -->
+        <form class="auth-form" id="otpForm" style="display: none;">
+          <div class="form-header">
+            <h3>Verify Your Email</h3>
+            <p>We've sent a 6-digit verification code (OTP) to your email address. Please enter it below to activate your account.</p>
+          </div>
+          
+          <div class="error-msg" id="otpError">
+            <i class="fa-solid fa-circle-exclamation"></i>
+            <span class="error-text">Invalid or expired OTP code.</span>
+          </div>
+
+          <div class="input-group">
+            <label for="otpCode">One-Time Password (OTP)</label>
+            <div class="input-wrapper">
+              <i class="fa-solid fa-key"></i>
+              <input type="text" id="otpCode" placeholder="Enter 6-digit code" maxlength="6" pattern="[0-9]{6}" required>
+            </div>
+          </div>
+
+          <button type="submit" class="auth-btn" id="otpSubmitBtn">
+            <i class="fa-solid fa-circle-check"></i> Verify & Activate Account
+          </button>
+
+          <div style="text-align: center; margin-top: 1rem; font-size: 0.85rem; color: var(--text-muted);">
+            Didn't receive the OTP? <a href="#" id="resendOtpBtn" style="color: var(--primary); font-weight: 600; text-decoration: none;">Resend Code</a>
+          </div>
+        </form>
+      </section>
+
+    </div>
+  </main>
+
+  <script src="auth.js"></script>
+</body>
+</html>

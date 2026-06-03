@@ -1,0 +1,16 @@
+# KolkataCommercials Apache Rewrite Configuration
+# Redirects all incoming requests under /api to the index.php front controller
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    
+    # Block Directory Listings
+    Options -Indexes
+
+    # Exclude actual files and directories from rewrite rules
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    
+    # Route all other /api requests to index.php
+    RewriteRule ^api/(.*)$ api/index.php [QSA,L]
+</IfModule>

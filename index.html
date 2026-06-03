@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KolkataCommercials - Premium Commercial Real Estate in Kolkata</title>
+    <meta name="description"
+        content="Find premium commercial properties, warehouses, industrial plots, and modern office spaces for sale and lease in Kolkata's business hubs like Salt Lake Sector V, New Town, Rajarhat, and Dhulagarh.">
+    <link rel="stylesheet" href="styles.css">
+    <!-- FontAwesome for Premium Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- Toast Notification Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Sticky Header Navigation -->
+    <header class="header">
+        <div class="container header-container">
+            <div class="logo-section">
+                <a class="logo" href="#" id="siteLogo">
+                    <i class="fa-solid fa-building-shield"></i> Kolkata<span>Commercials</span>
+                </a>
+                <div class="city-badge" id="cityBadge" title="Restricted to Kolkata region only">
+                    <i class="fa-solid fa-location-dot"></i> Kolkata
+                </div>
+            </div>
+
+            <nav>
+                <ul class="nav-links">
+                    <li class="nav-item" id="navBuyBtn">Buy</li>
+                    <li class="nav-item active" id="navRentBtn">Rent</li>
+                    <li class="nav-item" id="navSellBtn">Sell</li>
+                    <li class="nav-item" id="navAdvisoryBtn">Market Advice</li>
+                </ul>
+            </nav>
+
+            <div class="header-actions">
+                <button class="post-property-btn" id="openPostModalBtn" aria-label="Post property for free">
+                    <i class="fa-solid fa-plus"></i> Post Property
+                    <span
+                        style="background-color: rgba(255,255,255,0.25); font-size: 0.7rem; padding: 2px 6px; border-radius: 4px; margin-left: 5px;">FREE</span>
+                </button>
+                <div class="profile-menu-container" style="position: relative;">
+                    <button class="profile-btn" id="userProfileBtn" aria-label="View user profile">
+                        <i class="fa-regular fa-user"></i>
+                    </button>
+                    <!-- Profile Dropdown Menu -->
+                    <div class="profile-dropdown" id="profileDropdown">
+                        <div class="dropdown-header">
+                            <h4 id="dropdownUserName">Guest User</h4>
+                            <p id="dropdownUserEmail">guest@kolkatacommercials.com</p>
+                        </div>
+                        <ul class="dropdown-links">
+                            <li><a href="#" id="menuDashboardBtn"><i class="fa-solid fa-chart-line"></i> Lister Dashboard</a></li>
+                            <li><a href="#" id="menuFavoritesBtn"><i class="fa-solid fa-heart"></i> My Favorites</a></li>
+                            <li><a href="#" id="menuPostBtn"><i class="fa-solid fa-circle-plus"></i> List Property</a></li>
+                            <li class="divider"></li>
+                            <li><a href="#" id="menuLogoutBtn" style="color: var(--danger);"><i class="fa-solid fa-right-from-bracket"></i> Sign Out</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero & Advanced Search Section -->
+    <section class="hero" id="heroBanner">
+        <div class="container">
+            <div class="hero-title">
+                <h1>Find Premium <span>Commercial Properties</span> in Kolkata</h1>
+                <p>Explore verified warehouses, industrial plots, retail showrooms, and modern office spaces in key commercial zones.</p>
+            </div>
+
+            <div class="search-container" id="searchWidget">
+                <div class="search-tabs">
+                    <button class="search-tab active" id="tabRent" data-mode="rent">Rent / Lease</button>
+                    <button class="search-tab" id="tabBuy" data-mode="buy">Buy / Purchase</button>
+                </div>
+
+                <div class="search-form" id="searchWidgetForm">
+                    <div class="search-field">
+                        <label for="localitySearchInput">Locality / Project</label>
+                        <div class="search-input-wrapper">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <input type="text" id="localitySearchInput"
+                                placeholder="Enter Salt Lake, New Town, Garia..." autocomplete="off">
+                        </div>
+                        <!-- Autocomplete suggestion panel -->
+                        <div class="autocomplete-dropdown" id="localitySuggestions"></div>
+                    </div>
+
+                    <div class="search-field">
+                        <label for="propertyTypeSelect">Property Type</label>
+                        <div class="search-input-wrapper">
+                            <i class="fa-solid fa-building"></i>
+                            <select id="propertyTypeSelect">
+                                <option value="all">All Types</option>
+                                <option value="Warehouse">Warehouse / Industrial</option>
+                                <option value="Office">Office Space</option>
+                                <option value="Plot">Commercial Land / Plot</option>
+                                <option value="Retail">Retail Shop / Showroom</option>
+                            </select>
+                            <i class="fa-solid fa-chevron-down select-arrow"></i>
+                        </div>
+                    </div>
+
+                    <div class="search-field">
+                        <label for="areaSelect">Size / Area</label>
+                        <div class="search-input-wrapper">
+                            <i class="fa-solid fa-chart-area"></i>
+                            <select id="areaSelect">
+                                <option value="all">Any Size</option>
+                                <option value="small">Under 1,000 sqft</option>
+                                <option value="medium">1,000 - 5,000 sqft</option>
+                                <option value="large">5,000 - 10,000 sqft</option>
+                                <option value="xlarge">Above 10,000 sqft</option>
+                            </select>
+                            <i class="fa-solid fa-chevron-down select-arrow"></i>
+                        </div>
+                    </div>
+
+                    <div class="search-field">
+                        <label for="budgetSelect">Budget Range</label>
+                        <div class="search-input-wrapper">
+                            <i class="fa-solid fa-indian-rupee-sign"></i>
+                            <select id="budgetSelect">
+                                <option value="all">Any Budget</option>
+                                <option value="low">Under ₹1 Crore</option>
+                                <option value="mid">₹1 Cr - ₹5 Cr</option>
+                                <option value="high">₹5 Cr - ₹10 Cr</option>
+                                <option value="luxury">Above ₹10 Cr</option>
+                            </select>
+                            <i class="fa-solid fa-chevron-down select-arrow"></i>
+                        </div>
+                    </div>
+
+                    <button class="search-btn" id="searchPropertiesBtn" aria-label="Search properties">
+                        <i class="fa-solid fa-magnifying-glass"></i> Search
+                    </button>
+                </div>
+
+                <div class="search-quick-links">
+                    <span>Popular Localities:</span>
+                    <span class="quick-tag" onclick="quickSearch('Salt Lake')">Salt Lake</span>
+                    <span class="quick-tag" onclick="quickSearch('New Town')">New Town</span>
+                    <span class="quick-tag" onclick="quickSearch('Garia')">Garia</span>
+                    <span class="quick-tag" onclick="quickSearch('Tollygunge')">Tollygunge</span>
+                    <span class="quick-tag" onclick="quickSearch('Rajarhat')">Rajarhat</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Section: Properties and Insights Grid -->
+    <main class="main-layout">
+        <div class="container layout-grid">
+            <!-- Property listings grid column -->
+            <section class="listings-section">
+                <div class="listing-header">
+                    <h2 id="listingsMainTitle">Featured Properties in <span>Kolkata</span></h2>
+                    <div class="listing-count" id="propertiesCounter">Showing 6 verified properties</div>
+                </div>
+
+                <div class="property-grid" id="propertyGrid">
+                    <!-- Populated dynamically via script.js -->
+                </div>
+            </section>
+
+            <!-- Insights / Sidebar column -->
+            <aside class="sidebar">
+                <!-- Locality Trends -->
+                <div class="sidebar-box" id="trendsBox">
+                    <h3>Localities Price Trends</h3>
+                    <div class="locality-trends-list">
+                        <div class="locality-trend-item" onclick="quickSearch('Salt Lake')">
+                            <div class="locality-name-info">
+                                <span class="locality-name">Salt Lake Sector V</span>
+                                <span class="locality-rate">Avg. ₹7,850/sq.ft</span>
+                            </div>
+                            <span class="locality-trend-val"><i class="fa-solid fa-arrow-trend-up"></i> +4.2%</span>
+                        </div>
+                        <div class="locality-trend-item" onclick="quickSearch('New Town')">
+                            <div class="locality-name-info">
+                                <span class="locality-name">New Town Action Area I</span>
+                                <span class="locality-rate">Avg. ₹6,200/sq.ft</span>
+                            </div>
+                            <span class="locality-trend-val"><i class="fa-solid fa-arrow-trend-up"></i> +5.8%</span>
+                        </div>
+                        <div class="locality-trend-item" onclick="quickSearch('Ballygunge')">
+                            <div class="locality-name-info">
+                                <span class="locality-name">Ballygunge</span>
+                                <span class="locality-rate">Avg. ₹12,500/sq.ft</span>
+                            </div>
+                            <span class="locality-trend-val"><i class="fa-solid fa-arrow-trend-up"></i> +2.1%</span>
+                        </div>
+                        <div class="locality-trend-item" onclick="quickSearch('Garia')">
+                            <div class="locality-name-info">
+                                <span class="locality-name">Garia</span>
+                                <span class="locality-rate">Avg. ₹4,600/sq.ft</span>
+                            </div>
+                            <span class="locality-trend-val"><i class="fa-solid fa-arrow-trend-up"></i> +3.5%</span>
+                        </div>
+                        <div class="locality-trend-item" onclick="quickSearch('Tollygunge')">
+                            <div class="locality-name-info">
+                                <span class="locality-name">Tollygunge</span>
+                                <span class="locality-rate">Avg. ₹5,900/sq.ft</span>
+                            </div>
+                            <span class="locality-trend-val"><i class="fa-solid fa-arrow-trend-up"></i> +1.8%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Call to Action Banner -->
+                <div class="premium-ad-card" id="postAdPromo">
+                    <h4>Are you a Property Owner?</h4>
+                    <p>List your property in Kolkata on KolkataBricks completely for free and reach 50,000+ potential
+                        buyers directly.</p>
+                    <button class="premium-ad-btn" id="promoPostBtn">Post Property Free</button>
+                </div>
+
+                <!-- Kolkata advice -->
+                <div class="sidebar-box" id="adviceBox">
+                    <h3>Real Estate Advice</h3>
+                    <ul class="footer-links" style="color: var(--text-muted);">
+                        <li><a href="#" style="font-weight: 500;"><i class="fa-solid fa-book-open"
+                                    style="color:var(--primary); margin-right:5px;"></i> Kolkata Property Buying Guide
+                                2026</a></li>
+                        <li><a href="#" style="font-weight: 500; margin-top: 10px; display: inline-block;"><i
+                                    class="fa-solid fa-scale-balanced"
+                                    style="color:var(--primary); margin-right:5px;"></i> Understanding WBHIRA
+                                Registration</a></li>
+                        <li><a href="#" style="font-weight: 500; margin-top: 10px; display: inline-block;"><i
+                                    class="fa-solid fa-coins" style="color:var(--primary); margin-right:5px;"></i> Home
+                                Loan Rates in Kolkata (6.75% onwards)</a></li>
+                    </ul>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <!-- Premium Services Section -->
+    <section class="services-section" id="servicesWidget">
+        <div class="container">
+            <div class="services-title">
+                <h2>Premium Commercial <span>Services</span></h2>
+                <p>End-to-end solutions for buying, leasing, valuing, or setting up your commercial hub.</p>
+            </div>
+
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon"><i class="fa-solid fa-percent"></i></div>
+                    <h3>Commercial Loans</h3>
+                    <p>Get quick loan approvals for warehouses, office spaces, and industrial setups from top banks with low ROI.</p>
+                    <a href="#" class="service-link">Apply Now <i class="fa-solid fa-chevron-right"></i></a>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fa-solid fa-couch"></i></div>
+                    <h3>Office & Retail Fitouts</h3>
+                    <p>Premium custom office layouts, retail interiors, and industrial fitouts in Kolkata by top experts.</p>
+                    <a href="#" class="service-link">Get Quotes <i class="fa-solid fa-chevron-right"></i></a>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fa-solid fa-gavel"></i></div>
+                    <h3>Legal Clearance</h3>
+                    <p>Verify commercial deeds, factory setup approvals, land titles, and WBHIRA registrations safely.</p>
+                    <a href="#" class="service-link">Check Legals <i class="fa-solid fa-chevron-right"></i></a>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+                    <h3>Commercial Valuation</h3>
+                    <p>Accurate valuation and yield reports for commercial land and properties in Kolkata.</p>
+                    <a href="#" class="service-link">Valuate Now <i class="fa-solid fa-chevron-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Section -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <span class="footer-logo"><i class="fa-solid fa-building-shield"></i>
+                        Kolkata<span>Commercials</span></span>
+                    <p>KolkataCommercials is the city's premier purple-themed destination for verified commercial plots, warehouses, and office spaces.</p>
+                    <div class="footer-socials">
+                        <a href="#" class="social-btn" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" class="social-btn" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
+                        <a href="#" class="social-btn" aria-label="LinkedIn"><i
+                                class="fa-brands fa-linkedin-in"></i></a>
+                        <a href="#" class="social-btn" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="#" onclick="switchSearchTab('buy')">Buy Commercial Land & Plots</a></li>
+                        <li><a href="#" onclick="switchSearchTab('rent')">Rent Offices & Warehouses</a></li>
+                        <li><a href="#">Legal Verification Services</a></li>
+                        <li><a href="#" id="footerPostLink">Post Commercial Property</a></li>
+                        <li><a href="#">Agent Directories</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Top Localities</h4>
+                    <ul class="footer-links">
+                        <li><a href="#" onclick="quickSearch('Salt Lake')">Salt Lake City</a></li>
+                        <li><a href="#" onclick="quickSearch('New Town')">New Town</a></li>
+                        <li><a href="#" onclick="quickSearch('Garia')">Garia & Patuli</a></li>
+                        <li><a href="#" onclick="quickSearch('Tollygunge')">Tollygunge & Behala</a></li>
+                        <li><a href="#" onclick="quickSearch('Rajarhat')">Rajarhat Main Road</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Subscribe to Market Trends</h4>
+                    <p>Get monthly insights and average rates in prime Kolkata sectors.</p>
+                    <form class="newsletter-form" id="newsletterForm"
+                        onsubmit="event.preventDefault(); alert('Thank you for subscribing!'); this.reset();">
+                        <input type="email" placeholder="Your Email Address" required
+                            aria-label="Email address for newsletter">
+                        <button type="submit">Join</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 KolkataCommercials Ltd. All rights reserved. Restricting services strictly to Kolkata region.</p>
+                <p>Designed & Developed by Techora</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal: Post Property Form -->
+    <div class="modal-overlay" id="postPropertyModal">
+        <div class="modal-dialog">
+            <button class="modal-close-btn" id="closePostModalBtn" aria-label="Close modal"><i
+                    class="fa-solid fa-xmark"></i></button>
+            <div class="modal-header">
+                <h3>List Your Property in Kolkata</h3>
+                <p>Fill out the details below. Your listing will go live immediately on the portal.</p>
+            </div>
+            <form id="postPropertyForm">
+                <div class="modal-form-grid">
+                    <div class="form-group form-group-full">
+                        <label for="formTitle">Listing Title / Name</label>
+                        <input type="text" id="formTitle" placeholder="e.g., Ultra Modern 3 BHK Flat near Sector V"
+                            required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="formLocality">Locality in Kolkata</label>
+                        <select id="formLocality" required>
+                            <option value="Salt Lake">Salt Lake</option>
+                            <option value="New Town">New Town</option>
+                            <option value="Garia">Garia</option>
+                            <option value="Tollygunge">Tollygunge</option>
+                            <option value="Behala">Behala</option>
+                            <option value="Jadavpur">Jadavpur</option>
+                            <option value="Ballygunge">Ballygunge</option>
+                            <option value="Rajarhat">Rajarhat</option>
+                            <option value="Dum Dum">Dum Dum</option>
+                            <option value="Dhulagarh">Dhulagarh</option>
+                            <option value="Liluah">Liluah</option>
+                            <option value="Ruby">Ruby</option>
+                            <option value="Rubi Najirabad">Rubi Najirabad</option>
+                            <option value="Boral Main Road">Boral Main Road</option>
+                            <option value="Rubi Anandopur">Rubi Anandopur</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="formType">Listing For</label>
+                        <select id="formMode" required>
+                            <option value="buy">Sale (Buy)</option>
+                            <option value="rent">Rent</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="formPropType">Property Type</label>
+                        <select id="formPropType" required>
+                            <option value="Warehouse">Warehouse / Industrial</option>
+                            <option value="Office">Office Space</option>
+                            <option value="Plot">Commercial Land / Plot</option>
+                            <option value="Retail">Retail Shop / Showroom</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="formBhk">Usage / Zone</label>
+                        <select id="formBhk" required>
+                            <option value="Commercial">Commercial</option>
+                            <option value="Industrial">Industrial</option>
+                            <option value="IT Park">IT Park / SEZ</option>
+                            <option value="Retail">Retail</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="formPrice">Price (in Lakhs / Monthly Rent in Rupees)</label>
+                        <input type="number" id="formPrice" placeholder="e.g., 85 (for 85 Lakhs) or 15000 (Rent)"
+                            required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="formArea">Super Built-up Area (sq.ft.)</label>
+                        <input type="number" id="formArea" placeholder="e.g., 1450" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="formImg">Listing Mock Image</label>
+                        <select id="formImg" required>
+                            <option value="Dhulagarh_images/Dhulagarh1.jpeg">Modern Warehouse Exterior</option>
+                            <option value="Dhulagarh_images/Dhulagarh6.jpeg">Industrial Shed Space</option>
+                            <option value="Dhulagarh_images/Dhulagarh10.jpeg">Commercial Office Facility</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="formContact">Owner/Contact Name</label>
+                        <input type="text" id="formContact" placeholder="e.g., Amit Chatterjee" required>
+                    </div>
+
+                    <div class="form-group form-group-full">
+                        <label for="formDesc">Detailed Property Description</label>
+                        <textarea id="formDesc" rows="3"
+                            placeholder="Briefly describe amenities, distance from Metro station, security, parking, etc."
+                            required></textarea>
+                    </div>
+                </div>
+                <button type="submit" class="submit-btn">Publish Listing</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal: Property Detail View & Contact Owner -->
+    <div class="modal-overlay" id="detailPropertyModal">
+        <div class="modal-dialog">
+            <button class="modal-close-btn" id="closeDetailModalBtn" aria-label="Close modal"><i
+                    class="fa-solid fa-xmark"></i></button>
+
+            <div class="modal-dialog-scrollable">
+                <div class="detail-gallery">
+                    <div class="detail-img-box">
+                        <img src="" alt="Property Visual Detail" class="detail-img" id="detailModalImg">
+                    </div>
+                    <div class="detail-thumbnails-container" id="detailThumbnails"></div>
+                </div>
+
+                <div class="modal-header" style="margin-bottom: 1rem;">
+                    <span class="card-price" id="detailModalPrice">₹0 Lakhs</span>
+                    <h3 id="detailModalTitle" style="margin-top: 0.5rem;">Luxury Apartment</h3>
+                    <p id="detailModalLocation"><i class="fa-solid fa-location-dot"></i> Salt Lake, Kolkata</p>
+                </div>
+
+                <div class="detail-specs-grid">
+                    <div class="detail-spec-card">
+                        <span class="val" id="detailModalBhk">3 BHK</span>
+                        <span class="lbl">Configuration</span>
+                    </div>
+                    <div class="detail-spec-card">
+                        <span class="val" id="detailModalArea">1,500</span>
+                        <span class="lbl">Super Area (sqft)</span>
+                    </div>
+                    <div class="detail-spec-card">
+                        <span class="val" id="detailModalType">Flat</span>
+                        <span class="lbl">Property Type</span>
+                    </div>
+                    <div class="detail-spec-card">
+                        <span class="val" id="detailModalMode">Buy</span>
+                        <span class="lbl">Listing Mode</span>
+                    </div>
+                </div>
+
+                <div class="detail-desc">
+                    <h4>Description</h4>
+                    <p id="detailModalDesc">No details provided.</p>
+                </div>
+
+                <div class="detail-amenities">
+                    <h4>Key Amenities</h4>
+                    <div class="amenities-list">
+                        <div class="amenity-item"><i class="fa-solid fa-circle-check"></i> Lift & Power Backup</div>
+                        <div class="amenity-item"><i class="fa-solid fa-circle-check"></i> Dedicated Parking Spot</div>
+                        <div class="amenity-item"><i class="fa-solid fa-circle-check"></i> 24x7 Security & CCTV</div>
+                        <div class="amenity-item"><i class="fa-solid fa-circle-check"></i> Gated Community</div>
+                    </div>
+                </div>
+
+                <div class="contact-agent-section">
+                    <h4 id="detailContactTitle">Contact Lister</h4>
+                    <form id="contactAgentForm">
+                        <div class="modal-form-grid" style="margin-bottom: 1rem;">
+                            <div class="form-group">
+                                <label for="contactName">Your Name</label>
+                                <input type="text" id="contactName" placeholder="Enter your full name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="contactPhone">Your Mobile Number</label>
+                                <input type="tel" id="contactPhone" placeholder="Enter 10 digit number" required>
+                            </div>
+                            <div class="form-group form-group-full">
+                                <label for="contactMsg">Custom Message</label>
+                                <textarea id="contactMsg" rows="2" required></textarea>
+                            </div>
+                        </div>
+                        <button type="submit" class="submit-btn"><i class="fa-solid fa-envelope"></i> Send Interest</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Auto Booking Form on Visit -->
+    <div class="modal-overlay" id="autoBookingModal">
+        <div class="modal-dialog">
+            <button class="modal-close-btn" id="closeBookingModalBtn" aria-label="Close modal"><i
+                    class="fa-solid fa-xmark"></i></button>
+            <div class="modal-header">
+                <div style="width: 50px; height: 50px; background-color: var(--bg-purple); border-radius: var(--radius-full); display: flex; align-items: center; justify-content: center; margin-bottom: 1rem; color: var(--primary); font-size: 1.5rem;">
+                    <i class="fa-solid fa-calendar-check"></i>
+                </div>
+                <h3>Book Commercial Property Consultation</h3>
+                <p>Get exclusive access to verified warehouses, office spaces, and industrial plots in Kolkata's prime hubs.</p>
+            </div>
+            <form id="autoBookingForm">
+                <div class="modal-form-grid">
+                    <div class="form-group form-group-full">
+                        <label for="bookingName">Full Name</label>
+                        <input type="text" id="bookingName" placeholder="e.g. Amit Sen" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="bookingEmail">Email Address</label>
+                        <input type="email" id="bookingEmail" placeholder="e.g. amit.sen@gmail.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="bookingPhone">Phone Number</label>
+                        <input type="tel" id="bookingPhone" placeholder="10-digit mobile number" pattern="[0-9]{10}" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="bookingBhk">Preferred Space Type</label>
+                        <select id="bookingBhk">
+                            <option value="Warehouse">Warehouse / Industrial Shed</option>
+                            <option value="Office">Office Space</option>
+                            <option value="Plot">Commercial Land / Plot</option>
+                            <option value="Retail">Retail Shop / Showroom</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="bookingBudget">Monthly Rent / Budget</label>
+                        <select id="bookingBudget">
+                            <option value="under-1L">Under ₹1,00,000 / mo</option>
+                            <option value="1L-3L">₹1,00,000 - ₹3,00,000 / mo</option>
+                            <option value="3L-5L">₹3,00,000 - ₹5,00,000 / mo</option>
+                            <option value="above-5L">Above ₹5,00,000 / mo</option>
+                            <option value="buy-5cr">Buy: Under ₹5 Crore</option>
+                            <option value="buy-above-5cr">Buy: Above ₹5 Crore</option>
+                        </select>
+                    </div>
+                </div>
+                <button type="submit" class="submit-btn">Get Free Consultation</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Floating Action Buttons -->
+    <div class="floating-actions">
+        <!-- WhatsApp CTA -->
+        <a href="https://wa.me/917439366173" target="_blank" rel="noopener noreferrer" class="whatsapp-cta" aria-label="Chat on WhatsApp">
+            <span class="whatsapp-tooltip">Chat with us</span>
+            <svg class="whatsapp-svg" viewBox="0 0 448 512" xmlns="http://www.w3.org/2000/svg">
+                <path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7 .9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/>
+            </svg>
+        </a>
+        
+        <!-- Scroll to Top Button -->
+        <button id="scrollToTopBtn" class="scroll-to-top" aria-label="Scroll to top">
+            <i class="fa-solid fa-chevron-up"></i>
+        </button>
+    </div>
+    
+    <!-- Mobile Bottom Navigation Bar -->
+    <nav class="mobile-bottom-nav">
+        <button class="mobile-nav-item active" id="mobileNavHome" aria-label="Go to Home">
+            <i class="fa-solid fa-house"></i>
+            <span>Home</span>
+        </button>
+        <button class="mobile-nav-item" id="mobileNavBuy" aria-label="Filter properties for Buy">
+            <i class="fa-solid fa-tags"></i>
+            <span>Buy</span>
+        </button>
+        <button class="mobile-nav-item" id="mobileNavRent" aria-label="Filter properties for Rent">
+            <i class="fa-solid fa-key"></i>
+            <span>Rent</span>
+        </button>
+        <button class="mobile-nav-item" id="mobileNavSell" aria-label="Post a new property">
+            <i class="fa-solid fa-circle-plus"></i>
+            <span>Post</span>
+        </button>
+        <button class="mobile-nav-item" id="mobileNavAdvisory" aria-label="Go to Market Advice">
+            <i class="fa-solid fa-comments"></i>
+            <span>Advice</span>
+        </button>
+    </nav>
+
+    <script src="script.js?v=2.4"></script>
+</body>
+</html>
